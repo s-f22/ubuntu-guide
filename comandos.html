@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guia Ubuntu - Comandos</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+  <!-- CSS custom -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+  <!-- NAV -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top shadow">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html">Ubuntu Guide - Dev 2S25</a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div id="navbarNav" class="collapse navbar-collapse">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+          <li class="nav-item"><a href="comandos.html" class="nav-link active">Comandos</a></li>
+          <li class="nav-item"><a href="estrutura.html" class="nav-link">Estrutura do Sistema</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- PAGE HEADER -->
+  <header class="page-header text-center text-light d-flex align-items-center">
+    <div class="container">
+      <h1 class="display-5 fw-bold">Comandos Essenciais</h1>
+      <p class="lead mt-3">Aprenda a usar os principais comandos do terminal, com exemplos práticos</p>
+    </div>
+  </header>
+
+  <!-- CONTENT -->
+  <div class="container py-5">
+    <div class="row g-4">
+
+
+      <!-- CARD APT -->
+      <div class="col-md-4">
+        <div class="card bg-dark text-light shadow command-card h-100">
+          <div class="card-body d-flex flex-column">
+            <h4 class="fw-bold text-success">apt</h4>
+            <p>Gerenciador de pacotes para instalar, atualizar e remover softwares em sistemas baseados em
+              Debian/Ubuntu.</p>
+            <button type="button" class="btn btn-success mt-auto" data-bs-toggle="modal" data-bs-target="#modalApt">Ver
+              exemplos</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODAL APT -->
+      <div class="modal fade" id="modalApt" tabindex="-1" aria-labelledby="modalAptLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+          <div class="modal-content bg-dark text-light">
+            <div class="modal-header">
+              <h3 class="modal-title" id="modalAptLabel">Comando: <code>apt</code></h3>
+              <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                aria-label="Fechar"></button>
+            </div>
+            <div class="modal-body">
+
+              <p><strong>apt</strong> é um gerenciador de pacotes utilizado em distribuições Linux
+                baseadas em Debian/Ubuntu. Ele facilita a instalação, atualização, remoção e busca de
+                softwares.</p>
+
+              <hr class="border-secondary">
+
+              <h4>Conceitos importantes</h4>
+              <ul>
+                <li>Permite instalar e remover programas de forma automatizada.</li>
+                <li>Atualiza pacotes e repositórios do sistema.</li>
+                <li>Substitui comandos mais antigos como <code>apt-get</code>, mas mantém
+                  compatibilidade.</li>
+              </ul>
+
+              <hr class="border-secondary">
+
+              <h4>Principais opções</h4>
+              <ul>
+                <li><code>sudo apt update</code> — Atualiza a lista de pacotes disponíveis.</li>
+                <li><code>sudo apt upgrade</code> — Atualiza todos os pacotes instalados.</li>
+                <li><code>sudo apt install nome_do_pacote</code> — Instala um pacote.</li>
+                <li><code>sudo apt remove nome_do_pacote</code> — Remove um pacote.</li>
+                <li><code>apt search termo</code> — Busca pacotes relacionados a um termo.</li>
+              </ul>
+
+              <hr class="border-secondary">
+
+              <h4>Dicas úteis</h4>
+              <ul>
+                <li>Combine <code>update</code> e <code>upgrade</code> regularmente para manter o
+                  sistema seguro.</li>
+                <li>Use <code>sudo apt autoremove</code> para limpar pacotes obsoletos.</li>
+                <li>Para mais detalhes sobre um pacote: <code>apt show nome_do_pacote</code>.</li>
+              </ul>
+
+              <hr class="border-secondary">
+
+              <h4>Exemplos práticos</h4>
+              <pre><code>sudo apt update
+sudo apt upgrade
+sudo apt install htop
+sudo apt remove firefox
+apt search python</code></pre>
+
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD LS -->
+      <div class="col-md-4">
+        <div class="card bg-dark text-light shadow command-card h-100">
+          <div class="card-body d-flex flex-column">
+            <h4 class="fw-bold text-info">ls</h4>
+            <p>Listar arquivos e diretórios.</p>
+            <button type="button" class="btn btn-info mt-auto" data-bs-toggle="modal" data-bs-target="#modalLs">Ver
+              exemplos</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODAL LS -->
+      <div class="modal fade" id="modalLs" tabindex="-1" aria-labelledby="modalLsLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+          <div class="modal-content bg-dark text-light">
+            <div class="modal-header">
+              <h3 class="modal-title" id="modalLsLabel">Comando: <code>ls</code></h3>
+              <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                aria-label="Fechar"></button>
+            </div>
+            <div class="modal-body">
+
+              <p><strong>ls</strong> é usado para listar o conteúdo de diretórios no terminal.</p>
+
+              <hr class="border-secondary">
+
+              <h4>Conceitos importantes</h4>
+              <ul>
+                <li>Por padrão, <code>ls</code> lista arquivos e pastas do diretório atual.</li>
+                <li>Pode ser combinado com diversas opções para exibir informações detalhadas ou ocultar
+                  arquivos.</li>
+                <li>Arquivos e pastas ocultos começam com ponto (.) e não são listados sem a opção
+                  adequada.</li>
+              </ul>
+
+              <hr class="border-secondary">
+
+              <h4>Principais opções</h4>
+              <ul>
+                <li><code>ls -l</code> — Lista arquivos com detalhes como permissões, dono, tamanho e
+                  data.</li>
+                <li><code>ls -a</code> — Lista todos os arquivos, incluindo ocultos.</li>
+                <li><code>ls -lh</code> — Lista detalhadamente com tamanhos legíveis (KB, MB, GB).</li>
+                <li><code>ls -R</code> — Lista diretórios recursivamente.</li>
+                <li><code>ls -t</code> — Lista arquivos por data de modificação mais recente primeiro.
+                </li>
+                <li><code>ls -S</code> — Lista arquivos por tamanho, do maior para o menor.</li>
+              </ul>
+
+              <hr class="border-secondary">
+
+              <h4>Dicas úteis</h4>
+              <ul>
+                <li>Combine <code>-l</code> e <code>-h</code> (<code>ls -lh</code>) para uma visão
+                  completa e legível.</li>
+                <li>Use <code>ls -la</code> para ver todos os arquivos, incluindo ocultos e com
+                  detalhes.</li>
+                <li>Para explorar diretórios grandes, combine <code>ls</code> com <code>less</code>
+                  (<code>ls -l | less</code>).</li>
+              </ul>
+
+              <hr class="border-secondary">
+
+              <h4>Exemplos práticos</h4>
+              <pre><code>ls
+ls -l
+ls -a
+ls -lh
+ls -R
+ls -lt
+ls -lS</code></pre>
+
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+
+      <!-- CARD CD -->
+      <div class="col-md-4">
+        <div class="card bg-dark text-light shadow command-card h-100">
+          <div class="card-body d-flex flex-column">
+            <h4 class="fw-bold text-warning">cd</h4>
+            <p>Altera o diretório de trabalho atual no terminal.</p>
+            <button type="button" class="btn btn-warning mt-auto" data-bs-toggle="modal" data-bs-target="#modalCd">Ver
+              exemplos</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODAL CD -->
+      <div class="modal fade" id="modalCd" tabindex="-1" aria-labelledby="modalCdLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+          <div class="modal-content bg-dark text-light">
+            <div class="modal-header">
+              <h3 class="modal-title" id="modalCdLabel">Comando: <code>cd</code></h3>
+              <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                aria-label="Fechar"></button>
+            </div>
+            <div class="modal-body">
+
+              <p><strong>cd</strong> (change directory) é usado para navegar entre diretórios no terminal.
+              </p>
+
+              <hr class="border-secondary">
+
+              <h4>Conceitos importantes</h4>
+              <ul>
+                <li><code>Diretório atual</code>: onde você está no momento (mostrado pelo comando
+                  <code>pwd</code>).
+                </li>
+                <li><code>Diretório home</code>: pasta pessoal do usuário, geralmente
+                  <code>/home/usuário</code>.
+                </li>
+                <li><code>Caminho absoluto</code>: caminho completo desde a raiz, ex:
+                  <code>/usr/local/bin</code>.
+                </li>
+                <li><code>Caminho relativo</code>: caminho relativo ao diretório atual, ex:
+                  <code>../outra_pasta</code>.
+                </li>
+              </ul>
+
+              <hr class="border-secondary">
+
+              <h4>Principais usos e opções</h4>
+              <ul>
+                <li><code>cd ~</code> — Vai para o diretório home do usuário.</li>
+                <li><code>cd -</code> — Volta para o diretório anterior.</li>
+                <li><code>cd /caminho/absoluto</code> — Vai para um caminho absoluto.</li>
+                <li><code>cd caminho/relativo</code> — Vai para um caminho relativo ao diretório atual.
+                </li>
+                <li><code>cd ..</code> — Sobe um nível na hierarquia de diretórios.</li>
+                <li><code>cd ../..</code> — Sobe dois níveis.</li>
+              </ul>
+
+              <hr class="border-secondary">
+
+              <h4>Dicas úteis</h4>
+              <ul>
+                <li>Use <code>pwd</code> para verificar o diretório atual.</li>
+                <li>Tabulação automática funciona com <code>cd</code> — digite parte do nome e pressione
+                  <kbd>Tab</kbd>.
+                </li>
+                <li>Combine <code>cd</code> com scripts ou aliases para navegar rapidamente entre pastas
+                  frequentes.</li>
+              </ul>
+
+              <hr class="border-secondary">
+
+              <h4>Exemplos práticos</h4>
+              <pre><code>cd ~
+cd -
+cd /usr/local/bin
+cd ../outra_pasta
+cd ../../</code></pre>
+
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- CARD MKDIR -->
+      <div class="col-md-4">
+        <div class="card bg-dark text-light shadow command-card h-100">
+          <div class="card-body d-flex flex-column">
+            <h4 class="fw-bold text-warning">mkdir</h4>
+            <p>Cria novos diretórios no sistema de arquivos.</p>
+            <button type="button" class="btn btn-warning mt-auto" data-bs-toggle="modal"
+              data-bs-target="#modalMkdir">Ver exemplos</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODAL MKDIR -->
+      <div class="modal fade" id="modalMkdir" tabindex="-1" aria-labelledby="modalMkdirLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+          <div class="modal-content bg-dark text-light">
+            <div class="modal-header">
+              <h3 class="modal-title" id="modalMkdirLabel">Comando: <code>mkdir</code></h3>
+              <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                aria-label="Fechar"></button>
+            </div>
+            <div class="modal-body">
+
+              <p><strong>mkdir</strong> (make directory) é usado para criar novos diretórios no sistema de
+                arquivos.</p>
+
+              <hr class="border-secondary">
+
+              <h4>Conceitos importantes</h4>
+              <ul>
+                <li>Um <code>diretório</code> é uma pasta que organiza arquivos e outros diretórios.
+                </li>
+                <li>Você pode criar diretórios em qualquer lugar do sistema em que tenha permissão.</li>
+                <li>É possível criar diretórios de forma <strong>simples</strong> ou
+                  <strong>recursiva</strong> (subpastas em um comando).
+                </li>
+              </ul>
+
+              <hr class="border-secondary">
+
+              <h4>Principais opções</h4>
+              <ul>
+                <li><code>mkdir nome_da_pasta</code> — Cria um diretório simples.</li>
+                <li><code>mkdir -p pasta1/pasta2/pasta3</code> — Cria diretórios recursivamente,
+                  incluindo os intermediários.</li>
+                <li><code>mkdir -v nome_da_pasta</code> — Mostra mensagens detalhadas de criação.</li>
+                <li><code>mkdir -m 755 nome_da_pasta</code> — Define permissões específicas ao criar o
+                  diretório.</li>
+              </ul>
+
+              <hr class="border-secondary">
+
+              <h4>Dicas úteis</h4>
+              <ul>
+                <li>Use caminhos relativos ou absolutos, assim como no <code>cd</code>.</li>
+                <li>Combine <code>mkdir -p</code> com scripts para criar estruturas complexas de
+                  diretórios de uma só vez.</li>
+                <li>Verifique se você tem permissão no local antes de criar diretórios.</li>
+              </ul>
+
+              <hr class="border-secondary">
+
+              <h4>Exemplos práticos</h4>
+              <pre><code>mkdir nova_pasta
+mkdir -p projetos/2025/site
+mkdir -v arquivos_temp
+mkdir -m 755 backup</code></pre>
+
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- CARD RM -->
+      <div class="col-md-4">
+        <div class="card bg-dark text-light shadow command-card h-100">
+          <div class="card-body d-flex flex-column">
+            <h4 class="fw-bold text-danger">rm</h4>
+            <p>Remove arquivos ou diretórios do sistema de arquivos.</p>
+            <button type="button" class="btn btn-danger mt-auto" data-bs-toggle="modal" data-bs-target="#modalRm">Ver
+              exemplos</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODAL RM -->
+      <div class="modal fade" id="modalRm" tabindex="-1" aria-labelledby="modalRmLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+          <div class="modal-content bg-dark text-light">
+            <div class="modal-header">
+              <h3 class="modal-title" id="modalRmLabel">Comando: <code>rm</code></h3>
+              <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                aria-label="Fechar"></button>
+            </div>
+            <div class="modal-body">
+
+              <p><strong>rm</strong> (remove) é usado para excluir arquivos ou diretórios no sistema de
+                arquivos.
+                É uma ferramenta poderosa, então deve ser usada com cuidado.</p>
+
+              <hr class="border-secondary">
+
+              <h4>Conceitos importantes</h4>
+              <ul>
+                <li>Por padrão, <code>rm</code> remove arquivos, não diretórios.</li>
+                <li>Para remover diretórios, é necessário usar opções adicionais.</li>
+                <li>Os arquivos removidos com <code>rm</code> não vão para a lixeira — são apagados
+                  permanentemente.</li>
+              </ul>
+
+              <hr class="border-secondary">
+
+              <h4>Principais opções</h4>
+              <ul>
+                <li><code>rm arquivo.txt</code> — Remove um arquivo simples.</li>
+                <li><code>rm -r diretorio</code> — Remove um diretório e todo seu conteúdo
+                  recursivamente.</li>
+                <li><code>rm -f arquivo.txt</code> — Força a remoção sem pedir confirmação.</li>
+                <li><code>rm -i arquivo.txt</code> — Pergunta antes de remover cada arquivo (modo
+                  interativo).</li>
+                <li><code>rm -rf diretorio</code> — Combinação poderosa: força e remove diretórios
+                  recursivamente.</li>
+              </ul>
+
+              <hr class="border-secondary">
+
+              <h4>Dicas úteis</h4>
+              <ul>
+                <li>Use <code>rm -i</code> para evitar apagar arquivos importantes acidentalmente.</li>
+                <li>Evite rodar <code>rm -rf /</code> — pode apagar todo o sistema!</li>
+                <li>Combine <code>rm</code> com curingas, como <code>rm *.txt</code> para remover
+                  múltiplos arquivos de uma vez.</li>
+              </ul>
+
+              <hr class="border-secondary">
+
+              <h4>Exemplos práticos</h4>
+              <pre><code>rm arquivo.txt
+rm -i dados.csv
+rm -r pasta_antiga
+rm -rf backup_antigo
+rm *.log</code></pre>
+
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD TOUCH -->
+      <div class="col-md-4">
+        <div class="card bg-dark text-light shadow command-card h-100">
+          <div class="card-body d-flex flex-column">
+            <h4 class="fw-bold text-warning">touch</h4>
+            <p>Cria novos arquivos vazios ou atualiza a data de modificação de arquivos existentes.</p>
+            <button type="button" class="btn btn-warning mt-auto" data-bs-toggle="modal"
+              data-bs-target="#modalTouch">Ver exemplos</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODAL TOUCH -->
+      <div class="modal fade" id="modalTouch" tabindex="-1" aria-labelledby="modalTouchLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+          <div class="modal-content bg-dark text-light">
+            <div class="modal-header">
+              <h3 class="modal-title" id="modalTouchLabel">Comando: <code>touch</code></h3>
+              <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                aria-label="Fechar"></button>
+            </div>
+            <div class="modal-body">
+
+              <p><strong>touch</strong> é utilizado principalmente para criar arquivos vazios ou atualizar
+                timestamps de arquivos existentes.</p>
+
+              <hr class="border-secondary">
+
+              <h4>Conceitos importantes</h4>
+              <ul>
+                <li>Se o arquivo não existir, <code>touch</code> cria um arquivo vazio.</li>
+                <li>Se o arquivo já existir, <code>touch</code> atualiza as datas de acesso e
+                  modificação para o momento atual.</li>
+                <li>Não adiciona conteúdo ao arquivo existente — apenas altera timestamps.</li>
+              </ul>
+
+              <hr class="border-secondary">
+
+              <h4>Principais opções</h4>
+              <ul>
+                <li><code>touch arquivo.txt</code> — Cria um arquivo vazio ou atualiza timestamps.</li>
+                <li><code>touch -a arquivo.txt</code> — Atualiza somente o timestamp de acesso.</li>
+                <li><code>touch -m arquivo.txt</code> — Atualiza somente o timestamp de modificação.
+                </li>
+                <li><code>touch -t 202511161200 arquivo.txt</code> — Define timestamp específico
+                  (YYYYMMDDHHMM).</li>
+              </ul>
+
+              <hr class="border-secondary">
+
+              <h4>Dicas úteis</h4>
+              <ul>
+                <li>Ótimo para criar rapidamente arquivos vazios para testes ou placeholders.</li>
+                <li>Combinado com scripts, pode ser usado para "atualizar" arquivos e acionar processos
+                  baseados em timestamps.</li>
+                <li>Use timestamps específicos para organizar arquivos historicamente ou simular datas
+                  antigas.</li>
+              </ul>
+
+              <hr class="border-secondary">
+
+              <h4>Exemplos práticos</h4>
+              <pre><code>touch novo_arquivo.txt
+touch arquivo_existente.txt
+touch -a acesso.txt
+touch -m modificacao.txt
+touch -t 202501010830 arquivo_antigo.txt</code></pre>
+
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+
+      <!-- CARD CP -->
+      <div class="col-md-4">
+        <div class="card bg-dark text-light shadow command-card h-100">
+          <div class="card-body d-flex flex-column">
+            <h4 class="fw-bold text-warning">cp</h4>
+            <p>Copiar arquivos ou diretórios de um local para outro.</p>
+            <button type="button" class="btn btn-warning mt-auto" data-bs-toggle="modal" data-bs-target="#modalCp">Ver
+              exemplos</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODAL CP -->
+      <div class="modal fade" id="modalCp" tabindex="-1" aria-labelledby="modalCpLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+          <div class="modal-content bg-dark text-light">
+            <div class="modal-header">
+              <h3 class="modal-title" id="modalCpLabel">Comando: <code>cp</code></h3>
+              <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                aria-label="Fechar"></button>
+            </div>
+            <div class="modal-body">
+
+              <p><strong>cp</strong> é usado para copiar arquivos e diretórios de uma localização para
+                outra, preservando o conteúdo original.</p>
+
+              <hr class="border-secondary">
+
+              <h4>Conceitos importantes</h4>
+              <ul>
+                <li>É possível copiar arquivos individuais ou múltiplos.</li>
+                <li>Para copiar diretórios inteiros, deve-se usar a opção <code>-r</code> (recursiva).
+                </li>
+                <li>O comando não remove o arquivo original, apenas cria uma cópia.</li>
+              </ul>
+
+              <hr class="border-secondary">
+
+              <h4>Principais opções</h4>
+              <ul>
+                <li><code>cp arquivo.txt destino/</code> — Copia arquivo para o diretório destino.</li>
+                <li><code>cp -r pasta_origem/ pasta_destino/</code> — Copia diretório e todo seu
+                  conteúdo.</li>
+                <li><code>cp -i arquivo.txt destino/</code> — Pede confirmação antes de sobrescrever
+                  arquivos.</li>
+                <li><code>cp -u arquivo.txt destino/</code> — Copia somente se o arquivo de origem for
+                  mais novo que o de destino ou se não existir.</li>
+                <li><code>cp -v arquivo.txt destino/</code> — Mostra na tela os arquivos que estão sendo
+                  copiados.</li>
+              </ul>
+
+              <hr class="border-secondary">
+
+              <h4>Dicas úteis</h4>
+              <ul>
+                <li>Combine <code>cp -r</code> para duplicar diretórios completos rapidamente.</li>
+                <li>Use <code>-i</code> para evitar sobrescrever arquivos importantes sem querer.</li>
+                <li>Use <code>cp -v</code> para ter feedback visual, especialmente útil em cópias
+                  grandes.</li>
+              </ul>
+
+              <hr class="border-secondary">
+
+              <h4>Exemplos práticos</h4>
+              <pre><code>cp arquivo.txt backup/
+cp -r pasta_origem/ pasta_backup/
+cp -i arquivo.txt destino/
+cp -u arquivo.txt destino/
+cp -v arquivo1.txt arquivo2.txt destino/</code></pre>
+
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- CARD MV -->
+      <div class="col-md-4">
+        <div class="card bg-dark text-light shadow command-card h-100">
+          <div class="card-body d-flex flex-column">
+            <h4 class="fw-bold text-info">mv</h4>
+            <p>Mover ou renomear arquivos e diretórios.</p>
+            <button type="button" class="btn btn-info mt-auto" data-bs-toggle="modal" data-bs-target="#modalMv">Ver
+              exemplos</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODAL MV -->
+      <div class="modal fade" id="modalMv" tabindex="-1" aria-labelledby="modalMvLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+          <div class="modal-content bg-dark text-light">
+            <div class="modal-header">
+              <h3 class="modal-title" id="modalMvLabel">Comando: <code>mv</code></h3>
+              <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                aria-label="Fechar"></button>
+            </div>
+            <div class="modal-body">
+
+              <p><strong>mv</strong> é usado para mover arquivos ou diretórios de um local para outro ou
+                para renomeá-los.</p>
+
+              <hr class="border-secondary">
+
+              <h4>Conceitos importantes</h4>
+              <ul>
+                <li>Ao contrário do <code>cp</code>, <code>mv</code> remove o arquivo ou diretório
+                  original do local de origem.</li>
+                <li>Também pode ser usado apenas para renomear arquivos ou pastas.</li>
+                <li>É possível mover múltiplos arquivos para um diretório de destino.</li>
+              </ul>
+
+              <hr class="border-secondary">
+
+              <h4>Principais opções</h4>
+              <ul>
+                <li><code>mv arquivo.txt destino/</code> — Move arquivo para o diretório destino.</li>
+                <li><code>mv arquivo.txt novo_nome.txt</code> — Renomeia o arquivo.</li>
+                <li><code>mv -i arquivo.txt destino/</code> — Pede confirmação antes de sobrescrever
+                  arquivos existentes.</li>
+                <li><code>mv -u arquivo.txt destino/</code> — Move apenas se o arquivo de origem for
+                  mais novo ou se não existir no destino.</li>
+                <li><code>mv -v arquivo.txt destino/</code> — Mostra na tela os arquivos que estão sendo
+                  movidos.</li>
+              </ul>
+
+              <hr class="border-secondary">
+
+              <h4>Dicas úteis</h4>
+              <ul>
+                <li>Use <code>mv</code> para renomear arquivos de forma rápida.</li>
+                <li>Combine <code>-i</code> com <code>mv</code> para evitar sobrescrever arquivos
+                  importantes.</li>
+                <li>Use <code>mv -v</code> para acompanhar grandes movimentações de arquivos.</li>
+              </ul>
+
+              <hr class="border-secondary">
+
+              <h4>Exemplos práticos</h4>
+              <pre><code>mv arquivo.txt backup/
+mv arquivo.txt novo_nome.txt
+mv -i arquivo.txt destino/
+mv -u arquivo.txt destino/
+mv -v arquivo1.txt arquivo2.txt destino/</code></pre>
+
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD CAT -->
+      <div class="col-md-4">
+        <div class="card bg-dark text-light shadow command-card h-100">
+          <div class="card-body d-flex flex-column">
+            <h4 class="fw-bold text-warning">cat</h4>
+            <p>Exibe o conteúdo de arquivos no terminal.</p>
+            <button type="button" class="btn btn-warning mt-auto" data-bs-toggle="modal" data-bs-target="#modalCat">Ver
+              exemplos</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODAL CAT -->
+      <div class="modal fade" id="modalCat" tabindex="-1" aria-labelledby="modalCatLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+          <div class="modal-content bg-dark text-light">
+            <div class="modal-header">
+              <h3 class="modal-title" id="modalCatLabel">Comando: <code>cat</code></h3>
+              <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                aria-label="Fechar"></button>
+            </div>
+            <div class="modal-body">
+
+              <p><strong>cat</strong> significa <em>concatenate</em>. Ele é usado para exibir o conteúdo
+                de arquivos no terminal, concatenar arquivos ou criar arquivos rapidamente.</p>
+
+              <hr class="border-secondary">
+
+              <h4>Conceitos importantes</h4>
+              <ul>
+                <li>Exibe o conteúdo de arquivos no terminal.</li>
+                <li>Pode juntar (concatenar) vários arquivos em um único fluxo de saída.</li>
+                <li>Permite criar arquivos novos usando redirecionamento (<code>></code> ou
+                  <code>>></code>).
+                </li>
+              </ul>
+
+              <hr class="border-secondary">
+
+              <h4>Principais opções</h4>
+              <ul>
+                <li><code>cat -n arquivo.txt</code> — Numera as linhas do arquivo na saída.</li>
+                <li><code>cat -b arquivo.txt</code> — Numera apenas as linhas não vazias.</li>
+                <li><code>cat -E arquivo.txt</code> — Mostra o símbolo <code>$</code> no fim de cada
+                  linha.</li>
+              </ul>
+
+              <hr class="border-secondary">
+
+              <h4>Dicas úteis</h4>
+              <ul>
+                <li>Útil para visualizar rapidamente arquivos de texto pequenos.</li>
+                <li>Para arquivos grandes, use <code>less</code> ou <code>more</code> para navegação.
+                </li>
+                <li>Combine com redirecionamento:
+                  <code>cat arquivo1.txt arquivo2.txt &gt; todos.txt</code> cria um novo arquivo com o
+                  conteúdo concatenado.
+                </li>
+              </ul>
+
+              <hr class="border-secondary">
+
+              <h4>Exemplos práticos</h4>
+              <pre><code>cat arquivo.txt
+cat arquivo1.txt arquivo2.txt
+cat -n arquivo.txt
+cat arquivo.txt &gt; novo_arquivo.txt</code></pre>
+
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- CARD PWD -->
+      <div class="col-md-4">
+        <div class="card bg-dark text-light shadow command-card h-100">
+          <div class="card-body d-flex flex-column">
+            <h4 class="fw-bold text-info">pwd</h4>
+            <p>Exibe o diretório atual.</p>
+            <button type="button" class="btn btn-info mt-auto" data-bs-toggle="modal" data-bs-target="#modalPwd">Ver
+              exemplos</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODAL PWD -->
+      <div class="modal fade" id="modalPwd" tabindex="-1" aria-labelledby="modalPwdLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+          <div class="modal-content bg-dark text-light">
+            <div class="modal-header">
+              <h3 class="modal-title" id="modalPwdLabel">Comando: <code>pwd</code></h3>
+              <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                aria-label="Fechar"></button>
+            </div>
+            <div class="modal-body">
+
+              <p><strong>pwd</strong> significa <em>print working directory</em> e serve para mostrar o
+                caminho completo do diretório atual no terminal.</p>
+
+              <hr class="border-secondary">
+
+              <h4>Conceitos importantes</h4>
+              <ul>
+                <li>Exibe o caminho absoluto do diretório em que você está trabalhando.</li>
+                <li>Útil para confirmar sua posição antes de executar outros comandos como
+                  <code>cp</code> ou <code>mv</code>.
+                </li>
+                <li>Não altera o diretório atual, apenas informa.</li>
+              </ul>
+
+              <hr class="border-secondary">
+
+              <h4>Principais opções</h4>
+              <ul>
+                <li><code>pwd -L</code> — Mostra o caminho lógico (respeitando links simbólicos).</li>
+                <li><code>pwd -P</code> — Mostra o caminho físico real (resolvendo links simbólicos).
+                </li>
+              </ul>
+
+              <hr class="border-secondary">
+
+              <h4>Dicas úteis</h4>
+              <ul>
+                <li>Combine <code>pwd</code> com <code>cd</code> para navegar de forma mais segura.</li>
+                <li>Em scripts, <code>pwd</code> é frequentemente usado para armazenar o diretório
+                  inicial.</li>
+              </ul>
+
+              <hr class="border-secondary">
+
+              <h4>Exemplos práticos</h4>
+              <pre><code>pwd
+pwd -L
+pwd -P</code></pre>
+
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD WGET -->
+      <div class="col-md-4">
+        <div class="card bg-dark text-light shadow command-card h-100">
+          <div class="card-body d-flex flex-column">
+            <h4 class="fw-bold text-success">wget</h4>
+            <p>Baixa arquivos da internet diretamente pelo terminal.</p>
+            <button type="button" class="btn btn-success mt-auto" data-bs-toggle="modal" data-bs-target="#modalWget">Ver
+              exemplos</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODAL WGET -->
+      <div class="modal fade" id="modalWget" tabindex="-1" aria-labelledby="modalWgetLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+          <div class="modal-content bg-dark text-light">
+            <div class="modal-header">
+              <h3 class="modal-title" id="modalWgetLabel">Comando: <code>wget</code></h3>
+              <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                aria-label="Fechar"></button>
+            </div>
+            <div class="modal-body">
+
+              <p><strong>wget</strong> é uma ferramenta de linha de comando para baixar arquivos da
+                internet. Ele suporta protocolos como <code>HTTP</code>, <code>HTTPS</code> e
+                <code>FTP</code>, permitindo downloads simples ou complexos.
+              </p>
+
+              <hr class="border-secondary">
+
+              <h4>Conceitos importantes</h4>
+              <ul>
+                <li>Permite baixar arquivos diretamente pelo terminal.</li>
+                <li>Suporta downloads em segundo plano (<em>background</em>).</li>
+                <li>Pode retomar downloads interrompidos usando a opção <code>-c</code>.</li>
+              </ul>
+
+              <hr class="border-secondary">
+
+              <h4>Principais opções</h4>
+              <ul>
+                <li><code>wget URL</code> — Baixa o arquivo da URL especificada.</li>
+                <li><code>wget -O nome_do_arquivo URL</code> — Baixa e salva com nome personalizado.
+                </li>
+                <li><code>wget -c URL</code> — Retoma download interrompido.</li>
+                <li><code>wget -r URL</code> — Faz download recursivo de diretórios.</li>
+                <li><code>wget -q URL</code> — Executa o download de forma silenciosa (sem mensagens).
+                </li>
+              </ul>
+
+              <hr class="border-secondary">
+
+              <h4>Dicas úteis</h4>
+              <ul>
+                <li>Combine com <code>-P</code> para salvar em diretórios específicos:
+                  <code>wget -P downloads/ URL</code>.
+                </li>
+                <li>Para baixar múltiplos arquivos, use um arquivo de URLs:
+                  <code>wget -i urls.txt</code>.
+                </li>
+                <li>Útil para automatizar downloads via scripts.</li>
+              </ul>
+
+              <hr class="border-secondary">
+
+              <h4>Exemplos práticos</h4>
+              <pre><code>wget https://exemplo.com/arquivo.zip
+wget -O meu_arquivo.zip https://exemplo.com/arquivo.zip
+wget -c https://exemplo.com/arquivo_grande.iso
+wget -r https://exemplo.com/pasta/</code></pre>
+
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- CARD CHMOD -->
+      <div class="col-md-4">
+        <div class="card bg-dark text-light shadow command-card h-100">
+          <div class="card-body d-flex flex-column">
+            <h4 class="fw-bold text-warning">chmod</h4>
+            <p>Altera permissões de arquivos e diretórios de forma simples e poderosa.</p>
+            <button type="button" class="btn btn-warning mt-auto" data-bs-toggle="modal" data-bs-target="#modalChmod">
+              Ver exemplos
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODAL CHMOD - SIMPLES E DIDÁTICO -->
+      <div class="modal fade" id="modalChmod" tabindex="-1" aria-labelledby="modalChmodLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+          <div class="modal-content bg-dark text-light">
+            <div class="modal-header">
+              <h3 class="modal-title" id="modalChmodLabel">Entendendo permissões e o comando: <code>chmod</code></h3>
+              <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                aria-label="Fechar"></button>
+            </div>
+            <div class="modal-body">
+              <h4>1) Permissões</h4>
+              <p>Permissões são um recurso utilizado para delimitar o nível de acesso de cada usuário a um local ou
+                arquivo. Ou seja, podem ser aplicadas a diretórios, ou especificamente a seu conteúdo. São
+                representadas por agrupamentos de 10 caracteres e definidas por uma associação de 3 números.</p>
+              <p>Quando usamos o comando <code>ls -l</code>, são listadas as permissões e as seguintes informações:</p>
+              <pre><code>-rw-r--r-- 1 root root 3714 Nov 17 00:18 index.html</code></pre>
+              <p>Aqui está o que cada parte significa:</p>
+              <ul>
+                <li><strong>1º caractere</strong>: tipo do arquivo (<code>-</code> arquivo,
+                  <code>d</code> pasta, <code>l</code> link)
+                </li>
+                <li><strong>3 próximos</strong>: permissões do <strong>usuário</strong> (dono)</li>
+                <li><strong>3 seguintes</strong>: permissões do <strong>grupo</strong></li>
+                <li><strong>3 últimos</strong>: permissões de <strong>outros</strong></li>
+              </ul>
+              <p>As letras significam:</p>
+              <ul>
+                <li><code>r</code> → ler</li>
+                <li><code>w</code> → escrever</li>
+                <li><code>x</code> → executar</li>
+                <li><code>-</code> → sem permissão</li>
+              </ul>
+
+              <h4>2) Usuário, grupo e outros</h4>
+              <ul>
+                <li><strong>Usuário</strong>: dono do arquivo</li>
+                <li><strong>Grupo</strong>: conjunto de usuários com permissões iguais</li>
+                <li><strong>Outros</strong>: todos os demais usuários</li>
+              </ul>
+
+              <h4>3) Outros campos da linha</h4>
+              <pre><code>-rw-r--r-- 1 root root 3714 Nov 17 00:18 index.html
+    |      |  |    |     |        |         |
+    |      |  |    |     |        |         └── nome
+    |      |  |    |     |        └──────────── data
+    |      |  |    |     └───────────────────── tamanho
+    |      |  |    └─────────────────────────── grupo
+    |      |  └──────────────────────────────── usuário
+    |      └─────────────────────────────────── links
+    └────────────────────────────────────────── permissões</code></pre>
+
+              <h4>4) Como usar <code>chmod</code> facilmente</h4>
+              <p>O comando usa 3 números: <strong>usuário / grupo / outros</strong>.</p>
+              <ul>
+                <li><strong>7</strong> → ler, escrever e executar</li>
+                <li><strong>6</strong> → ler e escrever</li>
+                <li><strong>5</strong> → ler e executar</li>
+                <li><strong>4</strong> → só ler</li>
+                <li><strong>0</strong> → sem permissão</li>
+              </ul>
+              <pre><code>chmod 755 script.sh</code></pre>
+              <p>Significa: usuário=7, grupo=5, outros=5</p>
+
+              <h4>5) Exemplos úteis</h4>
+              <p>Somente o dono pode acessar:</p>
+              <pre><code>chmod 700 pasta/</code></pre>
+              <p>Alterar permissões de todos os arquivos dentro de uma pasta:</p>
+              <pre><code>chmod -R 644 /caminho/arquivos</code></pre>
+              <p>Checar permissões:</p>
+              <pre><code>ls -l</code></pre>
+
+              <h4>Exemplo completo:</h4>
+              <pre><code>-rwxr-x--x 1 maria developers 1024 Mar 10 14:02 script.sh</code></pre>
+              <ul>
+                <li>arquivo normal</li>
+                <li>usuário → rwx (tudo)</li>
+                <li>grupo → r-x (ler + executar)</li>
+                <li>outros → --x (só executar)</li>
+                <li>tamanho → 1024 bytes</li>
+                <li>última alteração → Mar 10</li>
+                <li>nome → script.sh</li>
+              </ul>
+
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+
+    </div>
+  </div>
+
+  <footer class="bg-black text-center text-light py-4 mt-5">
+    <p class="mb-0">Ubuntu Guide — Comandos de Terminal</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+
+</html>
